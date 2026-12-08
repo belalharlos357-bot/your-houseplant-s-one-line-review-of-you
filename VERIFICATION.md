@@ -95,3 +95,19 @@ main.py 经两次真实写入：第一次 write 完整初版（文件头、SENTE
 ## 未做事项
 
 未提交（仓库 belalharlos357-bot/your-houseplant-s-one-line-review-of-you 由主控浏览器任务创建中）。提交须过防撞锁（平台 ours=0）后由主控执行，LI 已确认采用本版。
+
+## V2 修复：V1 被拒根因与全量重验（2026-12-08 11:20 CST，auto-loop）
+
+V1 提交 `01a253a7-f6e7-7779-9a4d-508a5675bec4`（11:17 CST）被平台拒绝：`run_completes` fail，评分运行 exit 1。根因：V1 `output_paths()` 先写脚本目录 `entry.txt`，评分环境仓库挂只读 `/bot`（文件 0444、目录 0555），`open("/bot/entry.txt","w")` 抛错，程序在写 `/output` 前退出。本地双写验证因脚本目录可写而漏检——违反第 20 条精确入口验收口径。
+
+修复（参赛句一字未改，仅改写路径）：`output_target()` 只写 `MAKEFUN_OUTPUT_DIR/entry.txt`（未设时 `/output/entry.txt`），输出目录不存在时才回退脚本目录；写后 `chmod 0644` 并回读校验。README 运行方式同步更正。
+
+全量重验（评分原样模拟：只读副本 0444/0555、cwd `/`、`python3 -P -s`、空输出目录）：
+
+- py_compile：通过。
+- 两跑 exit 0，real 0.068s（60s 预算 0.1%），输出逐字节一致。
+- 输出哈希 `ef9dd56f244ec9a37d24651db66d27b1ea02da96e40fc71c0ac88933e14d7891`，与 LI 定版句一致；文件模式 0644。
+- 新 main.py 哈希 `dc2105dae48d8f38adf629dced002490aa32fe3f5ed293c17f22c0b02cc5b42d`（测交哈希锚点，提交前须与远程 raw 一致）。
+- 字符门/一句/对抗/事实核查：终稿未改，沿用上文结论（120 字符、胜强对照 2 胜 3 平、零事实错误）。
+
+状态：V2 待 LI 确认后重交（修复重交算一次提交，须 LI 点头）；R1 16:10 CST 前重交才计入 R1。

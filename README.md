@@ -23,7 +23,7 @@
 评判入口（仅标准库，Python 3）：
 
 ```bash
-python3 main.py   # 自检评语后写入脚本目录 entry.txt（/output 存在时同时写 /output/entry.txt），写入后回读校验
+python3 main.py   # 自检评语后写入输出目录 entry.txt（MAKEFUN_OUTPUT_DIR 或 /output），写入后回读校验；V2 修复 V1 误写只读脚本目录被拒
 ```
 
 输出为单行 UTF-8 文本（120 字符，无行尾换行），符合 1–199 字符门检；写入前程序会自检长度、单行、可打印 ASCII 与 UTF-8 约束，写入后回读逐字节校验。
